@@ -90,7 +90,7 @@ const songs = {
   "Parenthetical": [
     { seconds: 7, title: "Big Girls Dont Cry (Personal)", artist: "Fergie", choices: ["Big Girls Dont Cry (Personal)", "(Everything I Do) I Do It for You", "I'd Do Anything For Love (But I Won't Do That)", "Don't You (Forget About Me)"] },
     { seconds: 5, title: "Only Girl (In The World)", artist: "Rihanna", choices: ["Last Friday Night (T.G.I.F)", "Drops Of Jupiter (Tell Me)", "Good Riddance (Time of Your Life", "Only Girl (In The World)"] },
-    { seconds: 3, title: "Single Ladies (Put A Ring On It)", artist: "Beyonce", choices: ["So Easy (To Fall In Love)", "Single Ladies (Put A Ring On It)", "Stop This Song (Love Sick Melody", "Running Up That Hill (A Deal With God)"] }
+    { seconds: 3, title: "Single Ladies (Put A Ring On It)", artist: "Beyonce", choices: ["So Easy (To Fall In Love)", "Single Ladies (Put A Ring On It)", "Stop This Song (Love Sick Melody)", "Running Up That Hill (A Deal With God)"] }
   ],
   "That Sax!": [
     { seconds: 7, title: "Problem", artist: "Ariana Grande, Iggy Azalea", choices: ["Into You", "Problem", "7 Rings", "Dangerous Woman"] },
