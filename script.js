@@ -95,11 +95,12 @@ const packs = {
         { seconds: 3, title: "New Thang", artist: "Redfoo", choices: ["New Thang", "New Life", "New Car", "New Shirt"] }
       ],
       "Woah is Me": [
-        { seconds: 7, title: "Viva La Vida", artist: "Coldplay", choices: ["Viva La Vida", "Clocks", "Yellow", "Sparks"] },
-        { seconds: 5, title: "Stay", artist: "The Kid Laroi, Justin Bieber", choices: ["Circles", "Girls", "Stay", "Sleep"] },
-        { seconds: 3, title: "California Gurls", artist: "Katy Perry, Snoop Dogg", choices: ["Thinking of You", "Hot N Cold", "Wide Awake", "California Gurls"] }
-    }
-  },
+  { seconds: 7, title: "Viva La Vida", artist: "Coldplay", choices: ["Viva La Vida", "Clocks", "Yellow", "Sparks"] },
+  { seconds: 5, title: "Stay", artist: "The Kid Laroi, Justin Bieber", choices: ["Circles", "Girls", "Stay", "Sleep"] },
+  { seconds: 3, title: "California Gurls", artist: "Katy Perry, Snoop Dogg", choices: ["Thinking of You", "Hot N Cold", "Wide Awake", "California Gurls"] }
+]
+}
+},
   set2: {
     folder: "set2",
     categories: [
