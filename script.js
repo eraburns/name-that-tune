@@ -62,7 +62,7 @@ const packs = {
       "2000s": [
         { seconds: 7, title: "Complicated", artist: "Avril Lavigne", choices: ["Sk8er Boi", "Complicated", "I'm With You", "Losing Grip"] },
         { seconds: 5, title: "The Man Who Can't Be Moved", artist: "The Script", choices: ["Talk You Down", "Breakeven", "For The First Time", "The Man Who Can't Be Moved"] },
-        { seconds: 3, title: "Fireflies", artist: "Owl City", choices: ["Fireflies", "Vanilla Twilight", "Good Time", "Hello Seatle"] }
+        { seconds: 3, title: "Fireflies", artist: "Owl City", choices: ["Fireflies", "Vanilla Twilight", "Good Time", "Hello Seattle"] }
       ],
       "2010s": [
         { seconds: 7, title: "Super Bass", artist: "Nicki Minaj", choices: ["Fly", "Super Bass", "Your Love", "Girls Fall Like Dominoes"] },
@@ -86,8 +86,8 @@ const packs = {
       ],
       "Parenthetical": [
         { seconds: 7, title: "Big Girls Dont Cry (Personal)", artist: "Fergie", choices: ["Big Girls Dont Cry (Personal)", "(Everything I Do) I Do It for You", "I'd Do Anything For Love (But I Won't Do That)", "Don't You (Forget About Me)"] },
-        { seconds: 5, title: "Only Girl (In The World)", artist: "Rihanna", choices: ["Last Friday Night (T.G.I.F)", "Drops Of Jupiter (Tell Me)", "Good Riddance (Time of Your Life", "Only Girl (In The World)"] },
-        { seconds: 3, title: "Single Ladies (Put A Ring On It)", artist: "Beyonce", choices: ["So Easy (To Fall In Love)", "Single Ladies (Put A Ring On It)", "Stop This Song (Love Sick Melody", "Running Up That Hill (A Deal With God)"] }
+        { seconds: 5, title: "Only Girl (In The World)", artist: "Rihanna", choices: ["Last Friday Night (T.G.I.F)", "Drops Of Jupiter (Tell Me)", "Good Riddance (Time of Your Life)", "Only Girl (In The World)"] },
+        { seconds: 3, title: "Single Ladies (Put A Ring On It)", artist: "Beyonce", choices: ["So Easy (To Fall In Love)", "Single Ladies (Put A Ring On It)", "Stop This Song (Love Sick Melody)", "Running Up That Hill (A Deal With God)"] }
       ],
       "That Sax!": [
         { seconds: 7, title: "Problem", artist: "Ariana Grande, Iggy Azalea", choices: ["Into You", "Problem", "7 Rings", "Dangerous Woman"] },
