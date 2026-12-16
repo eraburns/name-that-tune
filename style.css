@@ -1060,3 +1060,64 @@ h2 {
     width: 5px;
   }
 }
+
+/* Board Cleared Card & Confetti */
+.hidden {
+  display: none !important;
+}
+
+.board-cleared {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(29, 185, 84, 0.16), rgba(18, 18, 18, 0.95));
+  border: 1px solid rgba(29, 185, 84, 0.45);
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.board-cleared-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1ed760;
+  background: rgba(29, 185, 84, 0.14);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.board-cleared h3 {
+  margin: 4px 0 6px;
+  color: #ffffff;
+  font-size: 1.4rem;
+}
+
+.board-cleared p {
+  margin: 0 0 18px;
+  color: #b3b3b3;
+  font-size: 0.95rem;
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: confettiFall var(--fall-duration, 2.2s) linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(720deg);
+    opacity: 0;
+  }
+}
