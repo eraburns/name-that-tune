@@ -261,6 +261,10 @@ function startRound(category, seconds, btn) {
     choices: songData.choices
   };
 
+  // Preload the album art in the background as soon as the round starts
+  const preloadImg = new Image();
+  preloadImg.src = `${currentSong.album}.jpg`;
+  
   document.getElementById("hintChoices").innerHTML = "";
 
   show(screens.s3);
