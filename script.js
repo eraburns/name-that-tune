@@ -253,9 +253,9 @@ function startRound(category, seconds, btn) {
   }
 
   currentSong = {
-    clip: buildAssetPath("clips", `${keyInfo.clip}_${seconds}.mp3`),
-    answer: buildAssetPath("answers", `answers${keyInfo.file}_${seconds}.mp3`),
-    album: buildAssetPath("albums", `albums${keyInfo.file}_${seconds}`), // Removed .jpeg
+    clip: `clips/${clipKey}_${seconds}.mp3`,
+    answer: `answers/answers${fileKey}_${seconds}.mp3`,
+    album: `albums/albums${fileKey}_${seconds}.jpg`,
     title: songData.title,
     artist: songData.artist,
     choices: songData.choices
@@ -318,33 +318,16 @@ document.getElementById("revealBtn").onclick = showAnswerScreen;
 // ANSWER SCREEN
 // ---------------------------
 function showAnswerScreen() {
+  // Stop clip player so it doesn't overlap answer music
   const clipPlayer = document.getElementById("clipPlayer");
   clipPlayer.pause();
   clipPlayer.currentTime = 0;
 
-  const albumArt = document.getElementById("albumArt");
-  const basePath = currentSong.album; // Path without extension
-  const extensions = ["jpeg", "jpg", "png", "webp"];
-  let extIndex = 0;
-
-  // Try the next extension if the current one fails to load
-  albumArt.onerror = () => {
-    extIndex++;
-    if (extIndex < extensions.length) {
-      albumArt.src = `${basePath}.${extensions[extIndex]}`;
-    } else {
-      albumArt.onerror = null; // Prevent infinite loop if none exist
-      albumArt.alt = "Album art not found";
-    }
-  };
-
-  // Start by trying the first extension (.jpeg)
-  albumArt.src = `${basePath}.${extensions[0]}`;
-
+  document.getElementById("albumArt").src = currentSong.album;
   document.getElementById("songTitle").textContent = currentSong.title;
   document.getElementById("songArtist").textContent = currentSong.artist;
 
-  show(screens.s4);
+  show(screens.s4); // Switch screen first
 
   const answerPlayer = document.getElementById("answerPlayer");
   answerPlayer.src = currentSong.answer;
