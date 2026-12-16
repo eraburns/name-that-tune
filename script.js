@@ -255,7 +255,7 @@ function startRound(category, seconds, btn) {
   currentSong = {
     clip: buildAssetPath("clips", `${keyInfo.clip}_${seconds}.mp3`),
     answer: buildAssetPath("answers", `answers${keyInfo.file}_${seconds}.mp3`),
-    album: buildAssetPath("albums", `albums${keyInfo.file}_${seconds}.jpeg`),
+    album: buildAssetPath("albums", `albums${keyInfo.file}_${seconds}`), // Removed .jpeg
     title: songData.title,
     artist: songData.artist,
     choices: songData.choices
@@ -318,7 +318,25 @@ function showAnswerScreen() {
   clipPlayer.pause();
   clipPlayer.currentTime = 0;
 
-  document.getElementById("albumArt").src = currentSong.album;
+  const albumArt = document.getElementById("albumArt");
+  const basePath = currentSong.album; // Path without extension
+  const extensions = ["jpeg", "jpg", "png", "webp"];
+  let extIndex = 0;
+
+  // Try the next extension if the current one fails to load
+  albumArt.onerror = () => {
+    extIndex++;
+    if (extIndex < extensions.length) {
+      albumArt.src = `${basePath}.${extensions[extIndex]}`;
+    } else {
+      albumArt.onerror = null; // Prevent infinite loop if none exist
+      albumArt.alt = "Album art not found";
+    }
+  };
+
+  // Start by trying the first extension (.jpeg)
+  albumArt.src = `${basePath}.${extensions[0]}`;
+
   document.getElementById("songTitle").textContent = currentSong.title;
   document.getElementById("songArtist").textContent = currentSong.artist;
 
