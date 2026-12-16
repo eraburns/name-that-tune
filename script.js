@@ -238,7 +238,6 @@ let currentSong = null;
 // ---------------------------
 function startRound(category, seconds, btn) {
   btn.style.display = "none";
-  checkBoardCleared();
   const activePack = getActivePack();
   const songData = activePack.songs[category]?.find(s => s.seconds === seconds);
   if (!songData) {
@@ -337,6 +336,10 @@ function showAnswerScreen() {
 const returnToCategories = () => {
   stopAllAudio();
   show(screens.s2);
+  if (hasBoardCleared()) {
+    checkBoardCleared();
+    launchSpotifyConfetti();
+  }
 };
 
 document.getElementById("returnCatBtn").onclick = returnToCategories;
@@ -381,20 +384,24 @@ function launchSpotifyConfetti() {
   }
 }
 
-function checkBoardCleared() {
+function hasBoardCleared() {
   const boardEl = document.getElementById("board");
+  if (!boardEl) return false;
+  const remainingButtons = Array.from(boardEl.querySelectorAll("button")).filter(
+    (b) => b.style.display !== "none" && !b.disabled
+  );
+  return remainingButtons.length === 0;
+}
+
+function checkBoardCleared() {
   const box = document.getElementById("boardClearedBox");
   const title = document.getElementById("boardClearedTitle");
   const subtext = document.getElementById("boardClearedSubtext");
   const btn = document.getElementById("nextSetBtn");
 
-  if (!boardEl || !box || !btn) return;
+  if (!box || !btn) return;
 
-  const remainingButtons = Array.from(boardEl.querySelectorAll("button")).filter(
-    (b) => b.style.display !== "none" && !b.disabled
-  );
-
-  if (remainingButtons.length === 0) {
+  if (hasBoardCleared()) {
     const isSet2 = currentPackKey === "set2";
 
     if (title) {
@@ -408,7 +415,6 @@ function checkBoardCleared() {
     btn.textContent = isSet2 ? "Replay All Sets" : "Play Next Set";
 
     box.classList.remove("hidden");
-    launchSpotifyConfetti();
   } else {
     box.classList.add("hidden");
   }
