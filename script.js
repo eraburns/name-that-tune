@@ -238,14 +238,12 @@ let currentSong = null;
 // ---------------------------
 function startRound(category, seconds, btn) {
   btn.style.display = "none";
-
   const activePack = getActivePack();
   const songData = activePack.songs[category]?.find(s => s.seconds === seconds);
   if (!songData) {
     alert("Song data not found for this category and duration!");
     return;
   }
-
   const keyInfo = activePack.categoryFileKeys[category];
   if (!keyInfo) {
     alert("Category file keys not found for this category!");
@@ -253,9 +251,9 @@ function startRound(category, seconds, btn) {
   }
 
   currentSong = {
-    clip: `clips/${clipKey}_${seconds}.mp3`,
-    answer: `answers/answers${fileKey}_${seconds}.mp3`,
-    album: `albums/albums${fileKey}_${seconds}.jpg`,
+    clip: buildAssetPath("clips", `${keyInfo.clip}_${seconds}.mp3`),
+    answer: buildAssetPath("answers", `answers${keyInfo.file}_${seconds}.mp3`),
+    album: buildAssetPath("albums", `albums${keyInfo.file}_${seconds}.jpg`),
     title: songData.title,
     artist: songData.artist,
     choices: songData.choices
@@ -263,12 +261,10 @@ function startRound(category, seconds, btn) {
 
   // Preload the album art in the background as soon as the round starts
   const preloadImg = new Image();
-  preloadImg.src = `${currentSong.album}.jpg`;
-  
+  preloadImg.src = currentSong.album;
+
   document.getElementById("hintChoices").innerHTML = "";
-
   show(screens.s3);
-
   const clipPlayer = document.getElementById("clipPlayer");
   clipPlayer.src = currentSong.clip;
   clipPlayer.play().catch(e => console.log(e));
