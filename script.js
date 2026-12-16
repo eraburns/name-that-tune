@@ -238,6 +238,7 @@ let currentSong = null;
 // ---------------------------
 function startRound(category, seconds, btn) {
   btn.style.display = "none";
+  checkBoardCleared();
   const activePack = getActivePack();
   const songData = activePack.songs[category]?.find(s => s.seconds === seconds);
   if (!songData) {
@@ -358,3 +359,67 @@ function stopAllAudio() {
     try { answer.currentTime = 0; } catch (e) { console.log(e); }
   }
 }
+
+// ---------------------------
+// BOARD CLEARED & CONFETTI
+// ---------------------------
+function launchSpotifyConfetti() {
+  const colors = ["#1db954", "#1ed760", "#ffffff", "#a7f3d0", "#169c46"];
+  const count = 45;
+
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 180}px`);
+    piece.style.setProperty("--fall-duration", `${1.8 + Math.random() * 1.2}s`);
+    piece.style.animationDelay = `${Math.random() * 0.25}s`;
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 3400);
+  }
+}
+
+function checkBoardCleared() {
+  const boardEl = document.getElementById("board");
+  const box = document.getElementById("boardClearedBox");
+  const title = document.getElementById("boardClearedTitle");
+  const subtext = document.getElementById("boardClearedSubtext");
+  const btn = document.getElementById("nextSetBtn");
+
+  if (!boardEl || !box || !btn) return;
+
+  const remainingButtons = Array.from(boardEl.querySelectorAll("button")).filter(
+    (b) => b.style.display !== "none" && !b.disabled
+  );
+
+  if (remainingButtons.length === 0) {
+    const isSet2 = currentPackKey === "set2";
+
+    if (title) {
+      title.textContent = isSet2 ? "All Sets Cleared!" : "Set 1 Cleared!";
+    }
+    if (subtext) {
+      subtext.textContent = isSet2
+        ? "You crushed every category across both sets."
+        : "Ready for fresh tracks in the next set?";
+    }
+    btn.textContent = isSet2 ? "Replay All Sets" : "Play Next Set";
+
+    box.classList.remove("hidden");
+    launchSpotifyConfetti();
+  } else {
+    box.classList.add("hidden");
+  }
+}
+
+document.getElementById("nextSetBtn")?.addEventListener("click", () => {
+  stopAllAudio();
+  currentPackKey = currentPackKey === "set2" ? "set1" : "set2";
+  if (packSelect) {
+    packSelect.value = currentPackKey;
+  }
+  createCategoryGrid();
+  document.getElementById("boardClearedBox")?.classList.add("hidden");
+});
